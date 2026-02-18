@@ -1,0 +1,148 @@
+/* ===== CINEMATIC SUZUME / YOUR NAME SKY WITH CURVED METEORS ===== */
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: "Segoe UI", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    #0d0f33 0%, 
+    #2b2f77 35%, 
+    #ff92c0 65%, 
+    #ffc8ff 100%
+  );
+  position: relative;
+}
+
+/* ===== SOFT CLOUDS + DENSE SPARKLING STARS (Background Layer) ===== */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+
+  background:
+    radial-gradient(circle at 70% 80%, rgba(255,180,220,0.25), transparent 60%),
+    radial-gradient(circle at 30% 30%, rgba(120,180,255,0.15), transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(255,230,180,0.08), transparent 70%),
+    radial-gradient(circle, #fff 1px, transparent 1px) 5% 10% / 1.5px 1.5px,
+    radial-gradient(circle, #fff 1px, transparent 1px) 10% 20% / 2px 2px,
+    radial-gradient(circle, #fff 1px, transparent 1px) 15% 35% / 1.2px 1.2px,
+    radial-gradient(circle, #fff 1px, transparent 1px) 20% 50% / 1px 1px,
+    radial-gradient(circle, #fff 1px, transparent 1px) 25% 25% / 2px 2px,
+    radial-gradient(circle, #fff 1px, transparent 1px) 30% 40% / 1.5px 1.5px,
+    radial-gradient(circle, #fff 1px, transparent 1px) 35% 70% / 1px 1px,
+    radial-gradient(circle, #fff 1px, transparent 1px) 40% 60% / 1.8px 1.8px,
+    radial-gradient(circle, #fff 1px, transparent 1px) 45% 30% / 1px 1px,
+    radial-gradient(circle, #fff 1px, transparent 1px) 50% 50% / 2px 2px,
+    radial-gradient(circle, #fff 1px, transparent 1px) 55% 15% / 1.2px 1.2px,
+    radial-gradient(circle, #fff 1px, transparent 1px) 60% 35% / 1.5px 1.5px,
+    radial-gradient(circle, #fff 1px, transparent 1px) 65% 45% / 1px 1px,
+    radial-gradient(circle, #fff 1px, transparent 1px) 70% 70% / 1.5px 1.5px,
+    radial-gradient(circle, #fff 1px, transparent 1px) 75% 20% / 1px 1px,
+    radial-gradient(circle, #fff 1px, transparent 1px) 80% 40% / 2px 2px,
+    radial-gradient(circle, #fff 1px, transparent 1px) 85% 60% / 1.5px 1.5px,
+    radial-gradient(circle, #fff 1px, transparent 1px) 90% 30% / 1px 1px,
+    radial-gradient(circle, #fff 1px, transparent 1px) 95% 50% / 2px 2px;
+  background-repeat: no-repeat;
+
+  animation:
+    skyPulse 6s ease-in-out infinite alternate,
+    starTwinkle 3s infinite alternate,
+    starTwinkle2 4.2s infinite alternate,
+    starTwinkle3 5.1s infinite alternate,
+    starTwinkle4 6.3s infinite alternate,
+    starParallax 120s linear infinite;
+}
+
+@keyframes skyPulse { from { opacity: 0.6; } to { opacity: 1; } }
+@keyframes starTwinkle { from { opacity: 0.5; } to { opacity: 1; } }
+@keyframes starTwinkle2 { from { opacity: 0.3; } to { opacity: 0.9; } }
+@keyframes starTwinkle3 { from { opacity: 0.4; } to { opacity: 1; } }
+@keyframes starTwinkle4 { from { opacity: 0.2; } to { opacity: 1; } }
+@keyframes starParallax { from { background-position-x: 0; } to { background-position-x: -200px; } }
+
+/* ===== CURVED CINEMATIC METEORS (Foreground Layer) ===== */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  transform: rotate(45deg);
+  z-index: 2;
+  opacity: 0.9;
+  background:
+    linear-gradient(to bottom, rgba(255,255,255,1) 0%, rgba(255,255,255,0.6) 25%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0.1) 75%, transparent 100%) 5vw -20vh / 2px 120px,
+    radial-gradient(circle, #fff 1px, transparent 1px) 5vw -20vh / 3px 3px,
+    radial-gradient(circle, #ffd6ff 1px, transparent 1px) 5vw -20vh / 2px 2px,
+    linear-gradient(to bottom, rgba(255,255,255,1) 0%, rgba(255,255,255,0.6) 25%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0.1) 75%, transparent 100%) 15vw -10vh / 1.5px 100px,
+    radial-gradient(circle, #fff 1px, transparent 1px) 15vw -10vh / 2px 2px,
+    radial-gradient(circle, #ffd6ff 1px, transparent 1px) 15vw -10vh / 2px 2px,
+    linear-gradient(to bottom, rgba(255,255,255,1) 0%, rgba(255,255,255,0.6) 25%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0.1) 75%, transparent 100%) 30vw -40vh / 2px 160px,
+    radial-gradient(circle, #fff 1px, transparent 1px) 30vw -40vh / 3px 3px,
+    radial-gradient(circle, #ffd6ff 1px, transparent 1px) 30vw -40vh / 3px 3px;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 0 8px #fff) drop-shadow(0 0 10px #ffd6ff);
+
+  animation:
+    meteorCurve1 8s linear infinite,
+    meteorCurve2 10s linear infinite,
+    meteorCurve3 12s linear infinite,
+    meteorSpark 0.6s ease-in-out infinite alternate;
+}
+
+/* CURVED METEOR KEYFRAMES */
+@keyframes meteorCurve1 {
+  0% { transform: translate(0vw,0vh) rotate(45deg); }
+  25% { transform: translate(30vw,20vh) rotate(50deg); }
+  50% { transform: translate(60vw,60vh) rotate(55deg); }
+  75% { transform: translate(90vw,100vh) rotate(50deg); }
+  100% { transform: translate(120vw,140vh) rotate(45deg); }
+}
+@keyframes meteorCurve2 {
+  0% { transform: translate(10vw,0vh) rotate(45deg); }
+  25% { transform: translate(40vw,10vh) rotate(48deg); }
+  50% { transform: translate(70vw,50vh) rotate(53deg); }
+  75% { transform: translate(100vw,120vh) rotate(48deg); }
+  100% { transform: translate(130vw,160vh) rotate(45deg); }
+}
+@keyframes meteorCurve3 {
+  0% { transform: translate(20vw,-10vh) rotate(45deg); }
+  25% { transform: translate(50vw,20vh) rotate(50deg); }
+  50% { transform: translate(80vw,60vh) rotate(55deg); }
+  75% { transform: translate(110vw,120vh) rotate(50deg); }
+  100% { transform: translate(140vw,160vh) rotate(45deg); }
+}
+/* meteor sparkle flicker */
+@keyframes meteorSpark { 0% { opacity: 0.7; } 50% { opacity: 1; } 100% { opacity: 0.7; } }
+
+/* ===== GLASS LOGIN CARD ===== */
+table {
+  width: 320px;
+  padding: 30px;
+  border-radius: 22px;
+  border: 1px solid rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.14);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 0 70px rgba(255,150,220,0.35);
+  text-align: center;
+  animation: glow 5s ease-in-out infinite alternate;
+}
+@keyframes glow { from { box-shadow:0 0 35px rgba(255,150,220,0.25);} to{box-shadow:0 0 80px rgba(120,180,255,0.45);} }
+
+/* ===== INPUTS, BUTTONS, TITLE, STATUS TEXT ===== */
+h5 { color: #ffd6f5; font-size: 22px; letter-spacing: 1px; margin-bottom: 18px; }
+input { width: 100%; padding: 11px 12px; margin: 8px 0; border-radius: 12px; border:none; outline:none; background: rgba(0,0,0,0.45); color:white; font-size:14px; transition:0.3s; caret-color:#ff9ae6;}
+input::placeholder { color: rgba(255,255,255,0.6);}
+input:focus { background: rgba(0,0,0,0.65); box-shadow: 0 0 14px #ff9ae6,0 0 22px #7ecbff; }
+button { padding:9px 14px; border-radius:10px; border:none; margin-top:12px; cursor:pointer; font-weight:bold; transition:0.3s;}
+button:first-of-type { background: linear-gradient(45deg,#ff8ed6,#8fd3ff); color:white;}
+button:first-of-type:hover { transform: scale(1.05); box-shadow:0 0 18px rgba(255,160,220,0.7);}
+button:first-of-type:disabled { background: gray; cursor:not-allowed;}
+button:last-of-type { background: transparent; border:1px solid #ffd6ff; color:#ffd6ff;}
+button:last-of-type:hover { background: #ffd6ff; color:black;}
+td h5:last-child { margin-top:15px; font-size:14px; color:#baffd2;}
